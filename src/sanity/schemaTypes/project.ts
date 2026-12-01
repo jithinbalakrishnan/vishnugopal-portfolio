@@ -22,18 +22,17 @@ export const project = defineType({
       description: "One line under the title, e.g. 'Semi-automatic washing machine'.",
     }),
     defineField({
-      name: "category",
-      type: "string",
-      options: {
-        list: [
-          "Home Appliances",
-          "Lighting",
-          "Consumer Electronics",
-          "CMF",
-          "Sanitaryware",
-          "UI / UX",
-        ],
-      },
+      name: "categories",
+      title: "Categories",
+      type: "array",
+      description:
+        "Pick as many as fit. Manage the list itself under Categories in the sidebar.",
+      of: [
+        defineArrayMember({
+          type: "reference",
+          to: [{ type: "category" }],
+        }),
+      ],
     }),
     defineField({ name: "year", type: "string" }),
     defineField({ name: "client", type: "string" }),

@@ -5,13 +5,17 @@ import {
   ALL_PROJECTS_QUERY,
   ENTRIES_QUERY,
   FEATURED_PROJECTS_QUERY,
+  PORTFOLIO_IMAGES_QUERY,
   PROJECT_QUERY,
   PROJECT_SLUGS_QUERY,
+  PUBLICATIONS_QUERY,
   SITE_SETTINGS_QUERY,
 } from "./queries";
 import type {
   ProjectCard,
   ProjectDoc,
+  Publication,
+  SanityImage,
   SiteSettings,
   TimelineEntry,
 } from "./types";
@@ -26,6 +30,13 @@ export async function getSettings(): Promise<SiteSettings | null> {
   cacheTag("siteSettings");
   cacheLife("hours");
   return client.fetch(SITE_SETTINGS_QUERY);
+}
+
+export async function getPortfolioImages(): Promise<SanityImage[]> {
+  "use cache";
+  cacheTag("siteSettings");
+  cacheLife("hours");
+  return (await client.fetch(PORTFOLIO_IMAGES_QUERY)) ?? [];
 }
 
 export async function getAllProjects(): Promise<ProjectCard[]> {
@@ -54,6 +65,13 @@ export async function getProject(slug: string): Promise<ProjectDoc | null> {
   cacheTag("project");
   cacheLife("hours");
   return client.fetch(PROJECT_QUERY, { slug });
+}
+
+export async function getPublications(): Promise<Publication[]> {
+  "use cache";
+  cacheTag("publications");
+  cacheLife("hours");
+  return (await client.fetch(PUBLICATIONS_QUERY)) ?? [];
 }
 
 export async function getEntries(): Promise<TimelineEntry[]> {

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import CoverImage from "@/components/CoverImage";
 import { Reveal } from "@/components/Motion";
-import { getEntries, getSettings } from "@/sanity/data";
-import type { TimelineEntry } from "@/sanity/types";
+import { getEntries, getPublications, getSettings } from "@/sanity/data";
+import type { Publication, TimelineEntry } from "@/sanity/types";
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
@@ -38,8 +38,80 @@ function Timeline({ items }: { items: TimelineEntry[] }) {
   );
 }
 
+/** "March, 2024 — IEEE Access", with whatever parts have been filled in. */
+function dateline({ month, year, publisher }: Publication) {
+  const when = [month, year].filter(Boolean).join(", ");
+  return [when, publisher].filter(Boolean).join(" — ");
+}
+
+/** Accepts a bare DOI or a full URL, and links to doi.org either way. */
+function doiHref(doi: string) {
+  return /^https?:\/\//i.test(doi)
+    ? doi
+    : `https://doi.org/${doi.replace(/^doi:\s*/i, "")}`;
+}
+
+function Publications({ items }: { items: Publication[] }) {
+  return (
+    <ul className="mt-10">
+      {items.map((item, i) => {
+        const when = dateline(item);
+
+        return (
+          <Reveal key={`${item.title}-${i}`} delay={i * 0.06}>
+            <li className="border-t border-line py-7">
+              {when && (
+                <p className="font-sans text-[12px] tracking-wide text-muted">
+                  {when}
+                </p>
+              )}
+
+              <h3 className="mt-1.5 max-w-[60ch] font-heading text-base font-medium tracking-tight">
+                {item.title}
+              </h3>
+
+              {item.type && (
+                <p className="mt-1 font-sans text-sm text-muted">{item.type}</p>
+              )}
+
+              {(item.doi || item.readMoreUrl) && (
+                <p className="mt-3.5 flex flex-wrap gap-x-7 gap-y-2 font-sans text-[13px]">
+                  {item.doi && (
+                    <a
+                      href={doiHref(item.doi)}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="text-muted underline decoration-line underline-offset-4 transition-colors [overflow-wrap:anywhere] hover:text-foreground hover:decoration-current"
+                    >
+                      {item.doi}
+                    </a>
+                  )}
+                  {item.readMoreUrl && (
+                    <a
+                      href={item.readMoreUrl}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="whitespace-nowrap text-muted underline decoration-line underline-offset-4 transition-colors hover:text-foreground hover:decoration-current"
+                    >
+                      Read more
+                    </a>
+                  )}
+                </p>
+              )}
+            </li>
+          </Reveal>
+        );
+      })}
+    </ul>
+  );
+}
+
 export default async function AboutPage() {
-  const [settings, entries] = await Promise.all([getSettings(), getEntries()]);
+  const [settings, entries, publications] = await Promise.all([
+    getSettings(),
+    getEntries(),
+    getPublications(),
+  ]);
 
   const experience = entries.filter((e) => e.kind === "experience");
   const education = entries.filter((e) => e.kind === "education");
@@ -100,6 +172,17 @@ export default async function AboutPage() {
             </h2>
           </Reveal>
           <Timeline items={education} />
+        </section>
+      )}
+
+      {publications.length > 0 && (
+        <section className="pt-24 md:pt-32">
+          <Reveal>
+            <h2 className="font-heading text-[clamp(1.25rem,2.5vw,1.75rem)] font-medium tracking-tight">
+              Publications
+            </h2>
+          </Reveal>
+          <Publications items={publications} />
         </section>
       )}
 

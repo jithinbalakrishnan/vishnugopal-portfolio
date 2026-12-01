@@ -58,6 +58,28 @@ export const siteSettings = defineType({
       fields: [defineField({ name: "alt", type: "string", title: "Alternative text" })],
     }),
     defineField({
+      name: "portfolioImages",
+      title: "Portfolio images",
+      type: "array",
+      description:
+        "The Portfolio page, top to bottom. Drag to reorder, and add as many as you like \u2014 the page grows with the list. Each one is shown at 16:9.",
+      of: [
+        defineArrayMember({
+          type: "image",
+          options: { hotspot: true },
+          fields: [
+            defineField({
+              name: "alt",
+              type: "string",
+              title: "Alternative text",
+              description: "Describes the slide for screen readers.",
+            }),
+          ],
+        }),
+      ],
+      options: { layout: "grid" },
+    }),
+    defineField({
       name: "socials",
       type: "array",
       of: [

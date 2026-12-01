@@ -14,11 +14,20 @@ import {
 } from "@sanity/client";
 import {
   capabilities,
+  categoryList,
   education,
   experience,
   projects,
   site,
 } from "../src/lib/content";
+
+/** Matches the ids the category migration wrote, so re-seeding is idempotent. */
+const categoryId = (title: string) =>
+  "category-" +
+  title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
 
 const projectId = required("NEXT_PUBLIC_SANITY_PROJECT_ID");
 const dataset = required("NEXT_PUBLIC_SANITY_DATASET");
@@ -59,13 +68,25 @@ async function run() {
       })),
     },
 
+    ...Array.from(
+      new Set([...categoryList, ...projects.flatMap((p) => p.categories)]),
+    ).map((title) => ({
+      _id: categoryId(title),
+      _type: "category",
+      title,
+    })),
+
     ...projects.map((p, i) => ({
       _id: `project-${p.slug}`,
       _type: "project",
       title: p.title,
       slug: { _type: "slug", current: p.slug },
       subtitle: p.subtitle,
-      category: p.category,
+      categories: p.categories.map((title) => ({
+        _key: categoryId(title),
+        _type: "reference",
+        _ref: categoryId(title),
+      })),
       year: p.year,
       client: p.client,
       role: p.role,

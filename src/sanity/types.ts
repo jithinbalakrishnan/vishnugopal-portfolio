@@ -16,7 +16,7 @@ export type ProjectCard = {
   slug: string;
   title: string;
   subtitle?: string;
-  category?: string;
+  categories?: string[];
   year?: string;
   featured?: boolean;
   tone?: string;
@@ -47,6 +47,17 @@ export type TimelineEntry = {
   place?: string;
   from?: string;
   to?: string;
+};
+
+export type Publication = {
+  title: string;
+  publisher?: string;
+  month?: string;
+  year?: number;
+  type?: string;
+  /** The bare identifier, e.g. "10.1109/ACCESS.2024.123456". */
+  doi?: string;
+  readMoreUrl?: string;
 };
 
 export type SiteSettings = {

@@ -56,7 +56,7 @@ export default function Header({ name }: { name: string }) {
             <Link
               key={item.href}
               href={item.href}
-              className={`group relative font-sans text-[13px] tracking-wide transition-colors ${
+              className={`group relative font-sans text-[13px] tracking-wide whitespace-nowrap transition-colors ${
                 isActive(item.href)
                   ? "text-foreground"
                   : "text-muted hover:text-foreground"

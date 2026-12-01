@@ -41,7 +41,10 @@ export default async function CaseStudyPage({
 
   const meta = [
     { label: "Client", value: project.client },
-    { label: "Category", value: project.category },
+    {
+      label: project.categories?.length === 1 ? "Category" : "Categories",
+      value: project.categories?.join(", "),
+    },
     { label: "Year", value: project.year },
     { label: "Role", value: project.role },
   ].filter((m) => Boolean(m.value));
@@ -52,10 +55,10 @@ export default async function CaseStudyPage({
       <header className="mx-auto max-w-[1400px] px-6 pt-16 md:px-10 md:pt-28 lg:px-16">
         <FadeIn>
           <Link
-            href="/portfolio"
+            href="/all-work"
             className="font-sans text-[12px] tracking-wide text-muted transition-colors hover:text-foreground"
           >
-            ← Back to portfolio
+            ← Back to all work
           </Link>
 
           <h1 className="mt-10 font-heading text-[clamp(2.5rem,8vw,6rem)] leading-[0.95] font-semibold tracking-tight">

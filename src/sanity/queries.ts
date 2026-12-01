@@ -15,9 +15,15 @@ export const SITE_SETTINGS_QUERY = defineQuery(`
   }
 `);
 
+/** The Portfolio page is nothing but this list, in this order. */
+export const PORTFOLIO_IMAGES_QUERY = defineQuery(`
+  *[_type == "siteSettings"][0].portfolioImages[] ${IMAGE}
+`);
+
 const PROJECT_CARD = `{
   "slug": slug.current,
-  title, subtitle, category, year, featured, tone,
+  title, subtitle, year, featured, tone,
+  "categories": categories[]->title,
   coverImage ${IMAGE}
 }`;
 
@@ -38,10 +44,18 @@ export const PROJECT_SLUGS_QUERY = defineQuery(`
 export const PROJECT_QUERY = defineQuery(`
   *[_type == "project" && slug.current == $slug][0]{
     "slug": slug.current,
-    title, subtitle, category, year, client, role, tone,
+    title, subtitle, year, client, role, tone,
+    "categories": categories[]->title,
     summary, challenge, approach, outcome,
     coverImage ${IMAGE},
     sections[]{ heading, body, tone, image ${IMAGE} }
+  }
+`);
+
+/** The About page's Publications section, in the order set in the Studio. */
+export const PUBLICATIONS_QUERY = defineQuery(`
+  *[_type == "publications"][0].items[]{
+    title, publisher, month, year, type, doi, readMoreUrl
   }
 `);
 

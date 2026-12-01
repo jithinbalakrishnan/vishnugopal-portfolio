@@ -67,17 +67,19 @@ export default function Clock() {
   const shortDay = `${shortWeekdayFormat.format(date)}, ${shortDateFormat.format(date)}`;
   const time = timeFormat.format(date);
 
-  // The date shortens, then drops away, as the bar runs out of room. 1120px is
-  // the width at which the full line still leaves the name and the nav equal
-  // columns, so the clock sits dead centre; below it the shorter forms keep
-  // clear of the nav, and under 360px nothing fits beside the menu button.
+  // Each threshold is the width at which that form still leaves the name and
+  // the nav equal columns, so the clock sits on the true centre instead of
+  // drifting towards the name. Between 768px and 1150px the four-tab nav is
+  // too wide for that, and under 360px nothing fits beside the menu button, so
+  // the clock steps aside entirely rather than sit visibly off-centre. All of
+  // these numbers follow the width of the nav — adding a tab moves them.
   return (
     <time
       dateTime={date.toISOString()}
-      className="hidden font-sans text-[13px] tracking-wide text-muted tabular-nums whitespace-nowrap min-[360px]:block"
+      className="hidden font-sans text-[13px] tracking-wide text-muted tabular-nums whitespace-nowrap min-[360px]:max-[767px]:block min-[1150px]:block"
     >
-      <span className="hidden min-[1120px]:inline">{day} · </span>
-      <span className="hidden lg:max-[1119px]:inline">{shortDay} · </span>
+      <span className="hidden min-[1300px]:inline">{day} · </span>
+      <span className="hidden min-[1230px]:max-[1299px]:inline">{shortDay} · </span>
       {time}
     </time>
   );

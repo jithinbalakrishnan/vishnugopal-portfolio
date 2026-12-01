@@ -19,8 +19,31 @@ export const site = {
 /** Static so the footer stays prerenderable (no `new Date()` at build time). */
 export const copyrightYear = 2026;
 
+/** The category list as it stands; it is managed in the Studio from here on. */
+export const categoryList = [
+  "Bathroom and sanitary equipment",
+  "CMF",
+  "Consumer electronics",
+  "Consumer goods",
+  "Fashion",
+  "Furniture",
+  "Garden",
+  "Household appliances and kitchenware",
+  "Industrial equipment",
+  "Lighting",
+  "Medical devices",
+  "Mobility and transport",
+  "Pet products",
+  "Soft goods",
+  "Sports",
+  "Stationery",
+  "Toys",
+  "UI/UX",
+] as const;
+
 export const nav = [
   { label: "Portfolio", href: "/portfolio" },
+  { label: "All Work", href: "/all-work" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ] as const;
@@ -29,7 +52,7 @@ export type Project = {
   slug: string;
   title: string;
   subtitle: string;
-  category: string;
+  categories: string[];
   year: string;
   client: string;
   role: string;
@@ -47,7 +70,7 @@ export const projects: Project[] = [
     slug: "aria",
     title: "Aria",
     subtitle: "Semi-automatic washing machine",
-    category: "Home Appliances",
+    categories: ["Household appliances and kitchenware"],
     year: "2025",
     client: "Placeholder Client",
     role: "Form development, CMF, Design for manufacture",
@@ -71,7 +94,7 @@ export const projects: Project[] = [
     slug: "orbo",
     title: "Orbo",
     subtitle: "Modular lighting system",
-    category: "Lighting",
+    categories: ["Lighting"],
     year: "2025",
     client: "Placeholder Client",
     role: "Concept, form development, prototyping",
@@ -95,7 +118,7 @@ export const projects: Project[] = [
     slug: "kolors",
     title: "Kolors",
     subtitle: "Colour, material & finish study",
-    category: "CMF",
+    categories: ["CMF"],
     year: "2024",
     client: "Placeholder Client",
     role: "CMF direction, material sourcing",
@@ -119,7 +142,7 @@ export const projects: Project[] = [
     slug: "bable",
     title: "Bable",
     subtitle: "Tabletop air purifier",
-    category: "Consumer Electronics",
+    categories: ["Consumer electronics"],
     year: "2024",
     client: "Placeholder Client",
     role: "Concept, form development, CMF",
@@ -143,7 +166,7 @@ export const projects: Project[] = [
     slug: "sable",
     title: "Sable",
     subtitle: "Premium bathroom fittings",
-    category: "Sanitaryware",
+    categories: ["Bathroom and sanitary equipment"],
     year: "2023",
     client: "Placeholder Client",
     role: "Form development, surface finish",
@@ -166,7 +189,7 @@ export const projects: Project[] = [
     slug: "nimbus",
     title: "Nimbus",
     subtitle: "Portable speaker concept",
-    category: "Consumer Electronics",
+    categories: ["Consumer electronics"],
     year: "2023",
     client: "Self-initiated",
     role: "Concept, prototyping",

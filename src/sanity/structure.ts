@@ -11,7 +11,14 @@ export const structure: StructureResolver = (S) =>
         .child(
           S.document().schemaType("siteSettings").documentId("siteSettings"),
         ),
+      S.listItem()
+        .title("Publications")
+        .id("publications")
+        .child(
+          S.document().schemaType("publications").documentId("publications"),
+        ),
       S.divider(),
       S.documentTypeListItem("project").title("Projects"),
+      S.documentTypeListItem("category").title("Categories"),
       S.documentTypeListItem("entry").title("Timeline"),
     ]);
