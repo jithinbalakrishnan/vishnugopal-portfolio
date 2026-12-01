@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { nav } from "@/lib/content";
 import ThemeToggle from "@/components/ThemeToggle";
 import Logo from "@/components/Logo";
+import Clock from "@/components/Clock";
 
 export default function Header({ name }: { name: string }) {
   const pathname = usePathname();
@@ -36,17 +37,21 @@ export default function Header({ name }: { name: string }) {
         scrolled ? "border-b border-line" : "border-b border-transparent"
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-6 md:h-20 md:px-10 lg:px-16">
+      <div className="mx-auto grid h-16 max-w-[1400px] grid-cols-[1fr_auto_1fr] items-center px-6 md:h-20 md:gap-4 md:px-10 lg:gap-6 lg:px-16">
         <Link
           href="/"
           onClick={() => setOpen(false)}
-          className="flex items-center gap-2.5 font-heading text-[15px] font-semibold tracking-tight md:gap-3 md:text-[17px]"
+          className="flex items-center gap-2.5 justify-self-start font-heading text-[15px] font-semibold tracking-tight md:gap-3 md:text-[17px]"
         >
           <Logo size={22} className="shrink-0 md:h-6 md:w-6" />
           <span>{name}</span>
         </Link>
 
-        <nav className="hidden items-center gap-10 md:flex">
+        <div className="justify-self-center">
+          <Clock />
+        </div>
+
+        <nav className="hidden items-center gap-10 justify-self-end md:flex">
           {nav.map((item) => (
             <Link
               key={item.href}
@@ -69,7 +74,7 @@ export default function Header({ name }: { name: string }) {
           <ThemeToggle />
         </nav>
 
-        <div className="flex items-center gap-4 md:hidden">
+        <div className="flex items-center gap-4 justify-self-end md:hidden">
           <ThemeToggle />
           <button
           type="button"
